@@ -70,7 +70,7 @@ app.post('/api/login', (req, res) => {
         if (err) {
             return res.status(500).json({ error: err.message });
         }
-
+        
         // Hvis brukeren allerede finnes: sjekk at passordet stemmer
         if (row) {
             if (row.passord === password) {
