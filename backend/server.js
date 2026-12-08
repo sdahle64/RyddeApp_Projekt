@@ -49,6 +49,7 @@ db.serialize(() => {
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         bruker_id INTEGER,
         oppgave_id INTEGER,
+        registrert_dato TEXT DEFAULT (CURRENT_TIMESTAMP) NOT NULL,
         FOREIGN KEY(bruker_id) REFERENCES brukere(id),
         FOREIGN KEY(oppgave_id) REFERENCES oppgaver(id)
     )`);
@@ -70,7 +71,7 @@ app.post('/api/login', (req, res) => {
         if (err) {
             return res.status(500).json({ error: err.message });
         }
-        
+
         // Hvis brukeren allerede finnes: sjekk at passordet stemmer
         if (row) {
             if (row.passord === password) {
