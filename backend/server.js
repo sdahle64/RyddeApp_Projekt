@@ -80,6 +80,16 @@ app.post('/api/login', (req, res) => {
             }
         }
 
+        // --- NY KODE STARTER HER ---
+        // Hvis brukeren ikke finnes fra før: sjekk passordregler før ny bruker opprettes
+        const passordRegex = /^(?=.*[a-zæøå])(?=.*[A-ZÆØÅ])(?=.*\d).{8,}$/;
+        if (!passordRegex.test(password)) {
+            return res.status(400).json({
+                error: 'Passordet må være minst 8 tegn og inneholde minst én stor bokstav, én liten bokstav og ett tall.'
+            });
+        }
+        // --- NY KODE SLUTTER HER ---
+
         // Hvis brukeren ikke finnes fra før: opprett ny bruker i databasen
         db.run(`INSERT INTO brukere (brukernavn, passord) VALUES (?, ?)`, [username, password], function(err) {
             if (err) {
